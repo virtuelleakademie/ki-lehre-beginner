@@ -42,6 +42,11 @@ Das Werkzeug **entscheidet** für dich.
 :::
 ::::
 
+::: {.notes}
+- Nuancen bei Beispielen: Kommt auf Art der Verwendung an.
+:::
+
+
 ## Die zwei Fragen {#p3-f03-zwei-fragen}
 
 <br>

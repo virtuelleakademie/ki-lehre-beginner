@@ -33,6 +33,25 @@ footer: "KI in der Lehre: Beginner"
 :::
 ::::
 
+::: {.notes}
+- Wir sehen gleich noch Copilot (BFH) – aber die meisten recht ähnlich.
+- Wissen über mich (je nach Einstellungen)
+   - Hat Vor- und Nachteile
+- Kann (nicht nur) Textkommunikation
+   - Dateien als Input hochladen
+      - Bilder
+      - pdf
+      - Word, Excel
+      - ...
+   - Artefakte erstellen
+      - z.B. Bilder
+   - Promptvorschläge
+   - weitere Spezialmodi (Anwendungseinbindungen, Agenten, Skills, ...)
+
+*→ Dazu später mehr. Wir fokussieren erst einmal auf  das Sprachmodell. Wie funktioniert das?*
+:::
+
+
 ## Was sind LLMs? {#p1-f03-was-sind-llms}
 
 :::: {.columns}
@@ -43,6 +62,13 @@ Ein LLM kann man sich wie einen ausgefeilten Autocomplete-Mechanismus vorstellen
 ![](../../assets/images/predictive-text.png)
 :::
 ::::
+
+::: {.notes}
+- Side-Note: Warum ist Autocomplete auf meinem Smartphone so schlecht? --> Weil es 5 Jahre alt ist.
+
+*→ Im hintergrund werden Wahrscheinlichkeiten berechnet*
+:::
+
 
 ## Die Kernidee {#p1-f04-kernidee}
 
@@ -61,6 +87,13 @@ $$\green{P(\text{Wort}_{i+1}} \mid \red{\text{Kontext}}, \blue{\text{Modell}})$$
 
 Jede Vorhersage basiert auf dem **Kontext** und dem **Modell**.
 
+::: {.notes}
+- [Lies: "Wahrscheinlichkeit nächstes Wort *gegeben* Kontext und Modell]
+
+*→ Wenn wir also z.B. einen Satzanfang vorgeben...*
+:::
+
+
 ## Was bedeutet das konkret? {#p1-f05-was-bedeutet-das-konkret .smaller}
 
 Gegeben einen Satzanfang wie _"Der Hund liegt auf dem"_, berechnet das Modell die Wahrscheinlichkeit für jedes mögliche nächste Wort:
@@ -74,6 +107,11 @@ Zwei Faktoren bestimmen diese Vorhersage:
 
 1. **Kontext**: Was wurde bisher gesagt?
 2. **Modell**: Was hat das System aus Trainingsdaten gelernt?
+
+::: {.notes}
+*→ Aufgrund der Wahrscheinlichkeit ist jede tatsächliche Generierung anders. Wie können wir das sehen?*
+:::
+
 
 ## Token-Vorhersage und Temperatur {#p1-f06-token-vorhersage-temperatur .smaller}
 
@@ -169,7 +207,16 @@ Plot.plot({
 ::::
 
 ::: {.notes}
-Wahrscheinlichkeiten tatsächlich nicht über nur 5, sondern alle (30-130k) tokens. Top-5 summieren also nicht zu 100%.
+- Modell kann Wahrscheinlichkeiten unterschiedlich nutzen
+- "Kreativität" des Outputs
+   - Höhere Temperatur: Variablerer Output
+   - aber auch: ggf. unplausibler
+- [Wahrscheinlichkeiten tatsächlich nicht über nur 5, sondern alle (30-130k) tokens. Top-5 summieren also nicht zu 100%.]
+- Temperatur 0 ist deterministisch (immer dasselbe nächste Wort)
+
+<!-- TODO: LM Studio Übung Temperature einfügen-->
+
+*→ Hinter der Vorhersage steckt noch etwas mehr...*
 :::
 
 
@@ -187,6 +234,17 @@ _"[Die Familie, die sehr]{.fragment .dim-out data-fragment-index="1"} [wohlhaben
 
 Welche Wörter sind besonders wichtig für die Vorhersage?
 
+::: {.notes}
+- [Teilnehmende selbst überlegen lassen]
+- Bei KI: "Attention"-Mechanismus
+- gewichtete Bezüge über Distanzen herstellen
+- "Distanz" --> Kontextlänge (2026 bis zu ~10 Mio Tokens)
+- Highlight zeigt Semantik. Tatsächlich: Unterschiedliche Blickwinkel (Multi-headed attention), wie z.B. Syntax
+
+<!-- NOTE: Kann ggf. gekürzt werden -->
+:::
+
+
 ## Wie generieren LLMs ganze Sequenzen? {#p1-f08-sequenzen-generieren}
 
 <br>
@@ -194,6 +252,18 @@ Welche Wörter sind besonders wichtig für die Vorhersage?
 $$\green{P(\text{Wort}_{i+1}} \mid \red{\text{Kontext}}, \blue{\text{Modell}})$$
 
 ![](../../assets/images/hf-is-a-startup.gif)
+
+::: {.notes}
+- Generierung ist "autoregressiv"
+   - nächstes Wort = alles bisherige neu in Kontext
+   - Teil dessen, was es energieintensiv macht (1 Vorhersage/Token)
+- auch bei vermeintlich "geplanten" Texten wie Gedichten
+
+<!-- NOTE: Kann ggf. gekürzt werden -->
+
+*→ Woher können LLMs dies?*
+:::
+
 
 ## Wie werden LLMs trainiert? {#p1-f09-training}
 
@@ -210,9 +280,22 @@ Auch wir vervollständigen Muster auf Basis von Erfahrung, nicht durch direkten 
 ::: -->
 
 ::: {.notes}
-1. Pretraining
-2. Supervised Fine-Tuning (SFT)
-3. Reinforcement Learnint from Human Feedback (RLHF), Direct Preference Optimization (DPO), und andere... 
+- Links: Pretraining
+   - Textproduktion und Inhalte
+   - Datenbasis: grosse Mengen unkuratierter Text (von Wissenschaft bis Internetforen)
+   - Kann so nicht viel:
+      - z.B. Antwort auf Frage eher ähnliche Frage
+      - weiss nicht, welche Antwort gut/schlecht
+- Mitte: Supervised Fine-Tuning (SFT)
+   - Anleitungen befolgen, sinnvoll strukturieren
+   - Datenbasis: "qualitativ hochwertige" Konversationen (z.B. Prompt-Antwort paare)
+- Rechts: Reinforcement Learning from Human Feedback (RLHF), Direct Preference Optimization (DPO), und andere...
+   - besser/schlechter, menschliche Präferenzen
+      - z.B. nicht beleidigen, 
+      - **Sycophancy** (hier kurz erklären - Auswirkungen später b. Risiken)
+   - Datenbasis: Ranking von Antworten durch Menschen
+
+*→ Nicht alle Verbesserungen der Performance basieren auf Training*
 :::
 
 ## Chain-of-Thought "Denken" {#p1-f10-chain-of-thought}
@@ -224,6 +307,15 @@ Wenn wir das Modell auffordern, "Schritt für Schritt zu denken":
 3. Mehr Kontext führt zu besseren Vorhersagen
 
 Das "Denken" ist zusätzliche Textgenerierung. Dieser Text dient als erweiterter Kontext.
+
+::: {.notes}
+- Analogie: Mensch bei schwieriger (Rechen-)aufgabe
+   - nicht sofort Lösung,
+   - sondern Notizen, Planung, (schriftl. Rechenweg)
+
+*→ Ein Beispiel..*
+:::
+
 
 ## Beispiel: 9.11 vs 9.8 {#p1-f11-beispiel-9-11}
 
@@ -240,6 +332,13 @@ Das "Denken" ist zusätzliche Textgenerierung. Dieser Text dient als erweiterter
 ::: {.fragment}
 Warum? Mehr Tokens = mehr "Rechenzeit" für die statistische Vorhersage
 :::
+
+::: {.notes}
+- 9.8 ist grösser, da 9.80
+<!-- TODO: ggf. Übung LM Studio mit/ohne Thinking zeigen, z.b. mit 9.11 vs. 9.8 aufgabe.-->
+- Hinweis: Moderne Chatbots meist korrekt, da sie im Hintergrund bereits mehr machen.
+:::
+
 
 ## Warum funktioniert "Denken"? {#p1-f13-warum-denken}
 

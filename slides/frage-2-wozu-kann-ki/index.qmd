@@ -31,7 +31,10 @@ Sie können:
 
 ::: {.notes}
 Dies ist eigentlich noch zur Hälfte Teil 1.
-Moderne KI-Interfaces sind zumeist Agenten, bzw. Multi-Agent-Frameworks. 
+Moderne KI-Interfaces sind zumeist Agenten, bzw. Multi-Agent-Frameworks:
+spezialisierte Sprachmodelle, die Werkzeuge benutzen und miteinander kollaborieren können.
+
+*→ Was also kann moderne KI? (Nicht unbedingt "was sollte"!)*
 :::
 
 ## Fragen beantworten {#p2-f03-fragen-beantworten}
@@ -42,6 +45,11 @@ Moderne KI-Interfaces sind zumeist Agenten, bzw. Multi-Agent-Frameworks.
 
 ![](../../assets/images/bilder-analysieren.png)
 
+::: {.notes}
+- Sogenannte Vision Language Models (VLMs)
+:::
+
+
 ## Dokumente zusammenfassen {#p2-f05-dokumente-zusammenfassen}
 
 ![](../../assets/images/dokumente-zusammenfassen.png)
@@ -50,17 +58,41 @@ Moderne KI-Interfaces sind zumeist Agenten, bzw. Multi-Agent-Frameworks.
 
 ![](../../assets/images/output-strukturieren.png)
 
+::: {.notes}
+- auch word, ppt erstellen
+:::
+
+
 ## Websuche {#p2-f07-websuche}
 
 ![](../../assets/images/websuche.png)
+
+::: {.notes}
+- Aktuelle Chatbots finden zumeist automatisch heraus, was von ihnen verlangt wird
+:::
+
 
 ## Datenanalyse {#p2-f08-datenanalyse}
 
 ![](../../assets/images/datenanalyse.png)
 
+::: {.notes}
+*→ Darüber hinaus, viele spezialisierte Anwendungen*
+:::
+
+
 ## Custom GPTs {#p2-f09-custom-gpts}
 
 ![](../../assets/images/gpts.png)
+
+::: {.notes}
+- Selbst (oder durch andere Nutzende) erstellte Agenten
+- Copilot: Agenten
+- Wer mehr erfahren will: KI in der Lehre: KI-Tools bauen.
+
+*→ Wie ihr vermutlich gehört habt, ist das ganze nicht problemfrei*
+:::
+
 
 ## Agenten  {#p2-f10-agenten}
 
@@ -75,6 +107,10 @@ Die meisten KI-Interfaces derzeit arbeiten "agentisch", d.h. ein agentisches LLM
 
 In "Multi-Agent-Frameworks" kollaborieren mehrere solcher Agenten miteinander. Sie erreichen so ein autonomeres, zielgerichteteres und spezialisierteres Handeln als ein einfaches LLM. 
 :::
+
+::: {.notes}
+:::
+
 
 ## Aber: Grenzen und Gefahren {#p2-f10-grenzen-gefahren}
 
@@ -96,11 +132,27 @@ In "Multi-Agent-Frameworks" kollaborieren mehrere solcher Agenten miteinander. S
 ::::
 
 ::: {.notes}
-Energieverbrauch: 
-- Hauptrechenleistung fällt remote an, nicht auf persönlichen Devices.
-- KI-App nicht gleich Wetter-App
-    - Wetter-App: Modell einmal berechnet, Nutzende rufen aus Datenbank ab. 
-    - KI-App: Individuelle Berechnungen pro Nutzeranfrage. "Etwa so, als würde man die Wettermodelle mit jedem Nutzeraufruf neu rechnen." 
+- Urheberrecht:
+   - BFH Policy in Kürze
+      - hochladen in den meisten Fällen illegal
+      - Ausnahmen: freie Lizenzen, *Zeitschriftenartikel* von Wiley & Elsevier (per Vertrag)
+   - Wurde auf "dem Internet" trainiert
+   - war für wissenschaftliche Zwecke legal
+   - jetzt aber kommerzielle Vermarktung
+- Bias
+   - lernt so, wie im Internet repräsentiert
+   - moderne tools haben "anti-bias-training"
+<!-- TODO: Demo tool ohne anti-bias-training in LM Studio zeigen -->
+- Energieverbrauch 
+   - Training extrem aufwendig, aber Gesamtimpact der Generierung inzwischen höher (wg. viel Nutzung)
+   - Hauptrechenleistung remote, nicht auf persönlichen Devices.
+   - KI-App nicht gleich Wetter-App
+      - Wetter-App: Modell einmal berechnet, Nutzende rufen aus Datenbank ab. 
+      - KI-App: Individuelle Berechnungen pro Nutzeranfrage. "Etwa so, als würde man die Wettermodelle mit jedem Nutzeraufruf neu rechnen."
+   - Relation zu anderen Aktivitäten wie Suchmaschinennutzung, Videostreams?
+      - CAVEAT: Quellen nicht einheitlich - deshalb im Moment keine Antwort
+      <!-- TODO: besser recherchieren! Selbst Elicit-Suche war nicht sehr hilfreich. Evtl. umkämpfte Meinungshohheit? -->
+- Sycophancy: schon besprochen -> Konsequenzen: z.B. Informationsblasen
 :::
 
 ## Keine Wissensdatenbank {#p2-f11-keine-wissensdatenbank}
@@ -118,6 +170,14 @@ Energieverbrauch:
 ![](../../assets/images/KnowledgeBase.png)
 :::
 ::::
+
+::: {.notes}
+- LLMs können per Design nicht konzeptionell denken 
+- auch wenn sie z.T. erstaunlich gute Ergebnisse in konzeptionellen Tasks liefern
+
+*→Wir bewegen uns jetzt etwas von "kann" zu "sollte"*
+:::
+
 
 ## KI an der BFH {#p2-f12-ki-an-der-bfh}
 
@@ -160,6 +220,13 @@ Laut KI-Policy sind **Lehrende verantwortlich** für:
 - Transparente Information der Studierenden über eingesetzte Tools
 - Festlegung, wie KI-generierte Inhalte zu kennzeichnen sind
 
+::: {.notes}
+- Wer hilft?
+   - CISO (Datenschautzbeauftragte)
+   - Fachstelle Datenschutz
+   - Virtuelle Akademie
+:::
+
 
 ## Rechtliche Aspekte {#p2-f14-rechtliche-aspekte}
 
@@ -181,6 +248,11 @@ Laut KI-Policy sind **Lehrende verantwortlich** für:
 :::
 ::::
 
+::: {.notes}
+*→ Was bedeutet das für die Praxis?*
+:::
+
+
 ## Was darf in den Chatbot? {#p2-f15-was-darf-in-chatbot .smaller}
 <br>
 {{< fa circle-check >}} **Unbedenklich** (ÖFFENTLICH/INTERN):
@@ -197,9 +269,14 @@ Würdest du es an eine Pinnwand hängen? Dann ist es okay.
 :::
 
 ::: {.notes}
-OpenAI-GPTs via Copilot fallen Unter Copilot, da Microsoft-Verträge gelten. 
+OpenAI-GPTs via Copilot fallen Unter Copilot, da Microsoft-Verträge gelten.
 
-:::
+- Unterrichtsskripte und Bücher: 
+   - eigenes Thema, derzeit keine klare Antwort
+   <!-- TODO: rechtlich abklären -->
+   - z.B. dieser Kurs (CC-BY-4.0) wäre in BFH-Copilot okay.
+   - in anderer KI evtl. problematisch --> Verwendung zum Training verletzt evtl. Attribuierung?
+   - Lehrbuchausschnitte dürfen z.B. nicht auf Dropbox
 :::
 
 <br>
@@ -250,4 +327,8 @@ Microsoft Copilot garantiert BFH-Mitarbeitenden Datenschutz:
 Chatbots sind vielseitige Werkzeuge mit echten Fähigkeiten. Aber Falsches klingt genauso überzeugend wie Richtiges.
 
 **Kritische Prüfung ist immer nötig.**
+:::
+
+::: {.notes}
+*→ Dazu nun eine kleine Übung*
 :::
