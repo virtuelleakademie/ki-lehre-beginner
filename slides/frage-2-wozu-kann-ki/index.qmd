@@ -222,7 +222,7 @@ Laut KI-Policy sind **Lehrende verantwortlich** für:
 
 ::: {.notes}
 - Wer hilft?
-   - CISO (Datenschautzbeauftragte)
+   - CISO (Datenschutzbeauftragte)
    - Fachstelle Datenschutz
    - Virtuelle Akademie
 :::
