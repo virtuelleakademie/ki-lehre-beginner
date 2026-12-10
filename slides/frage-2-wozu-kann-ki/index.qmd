@@ -160,6 +160,7 @@ Laut KI-Policy sind **Lehrende verantwortlich** für:
 - Transparente Information der Studierenden über eingesetzte Tools
 - Festlegung, wie KI-generierte Inhalte zu kennzeichnen sind
 
+
 ## Rechtliche Aspekte {#p2-f14-rechtliche-aspekte}
 
 :::: {.columns}
@@ -195,6 +196,12 @@ Laut KI-Policy sind **Lehrende verantwortlich** für:
 Würdest du es an eine Pinnwand hängen? Dann ist es okay.
 :::
 
+::: {.notes}
+OpenAI-GPTs via Copilot fallen Unter Copilot, da Microsoft-Verträge gelten. 
+
+:::
+:::
+
 <br>
 [Vollständige Datenklassifikation auf mybfh {{< fa arrow-up-right-from-square >}}](https://bernerfachhochschule.sharepoint.com/sites/mybfh-Informationssicherheit-Datenschutz-de/SitePages/Datenklassifikation.aspx){target="_blank"}
 
@@ -211,7 +218,11 @@ Würdest du es an eine Pinnwand hängen? Dann ist es okay.
 
 [Alle abgeklärten Tools auf mybfh {{< fa arrow-up-right-from-square >}}](https://bernerfachhochschule.sharepoint.com/sites/mybfh-Informationssicherheit-Datenschutz-de/SitePages/Abgekl%C3%A4rte-KI-Tools.aspx){target="_blank"}
 
+::: {.notes}
+BFH stellt auch für Studierende Copilot unter gleichen Datenschutzbedingungen bereit. https://bernerfachhochschule.sharepoint.com/sites/mybfh-BFH-News-de/SitePages/Sichere-KI-Tools-an-der-BFH.aspx?web=1
 
+MLMP Inference Services (Stand Dez. '26): "Nur" intern - weitere Freigabe in in Arbeit (externes Audit)
+:::
 
 ## Datenschutz: Copilot {#p2-f17-datenschutz-copilot}
 
