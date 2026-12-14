@@ -6,6 +6,7 @@
 # Presenter Guide: KI in der Lehre (Beginner)
 Dieser Guide soll neuen Dozierenden bei der Durchführung des Kurses helfen.
 Es sind:
+
 1. Die Ablaufreihenfolge sowie Notizen zum Ablauf festgehalten
 2. z.T. Vorschläge, was bei den Folien zu sagen ist
    1. *→* kennzeichnet "Transitionen", mögliche Überleitungen zwischen Folien.
