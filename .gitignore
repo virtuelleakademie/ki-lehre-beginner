@@ -25,6 +25,8 @@ pages/*_cache/
 pages/*_files/
 /notes/*
 !/notes/presenter-guide.md
+!/notes/presenter-guide.pdf
+!/notes/README.md
 /_do-not-build/**
 
 # venv

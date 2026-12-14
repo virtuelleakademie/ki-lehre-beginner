@@ -10,14 +10,31 @@ Unter jeder Folien-Überschrift im Guide, die auf eine Slide-ID verlinkt
 eingefügt bzw. aktualisiert. Alles ausserhalb dieser Marker bleibt unangetastet.
 Inhalte zwischen den Markern werden bei jedem Lauf überschrieben -> dort nicht editieren.
 
-Aufruf (aus dem Repo-Root):  python scripts/sync-presenter-notes.py [--dry-run]
+Aufruf (aus dem Repo-Root):
+    python scripts/sync-presenter-notes.py --dry-run   # nur anzeigen, was sich ändern würde
+    python scripts/sync-presenter-notes.py             # Guide aktualisieren
+    python scripts/sync-presenter-notes.py --pdf       # aktualisieren + notes/presenter-guide.pdf erzeugen
+Anleitung: notes/README.md
 """
+import difflib
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GUIDE = ROOT / "notes" / "presenter-guide.md"
+PDF = GUIDE.with_suffix(".pdf")
+SITE = re.search(r"site-url:\s*(\S+)", (ROOT / "_quarto.yml").read_text(encoding="utf-8")).group(1).rstrip("/")
+BROWSERS = [
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+]
 
 SLIDE_HEAD = re.compile(r"^## .*\{#(p\d+-f\d+[\w-]*)")
 GUIDE_HEAD = re.compile(r"^#{2,6} \[.*\]\(\.\./slides/[\w-]+/index\.qmd#(p\d+-f\d+[\w-]*)\)")
@@ -77,6 +94,31 @@ def sync(guide, notes, ids):
     return "".join(out), seen
 
 
+def for_pdf(md):
+    """Links auf die veröffentlichte Website statt auf .qmd-Dateien; Hintergrund-Abschnitte aufgeklappt."""
+    md = md.replace("<details>", "<details open>")
+    md = re.sub(r"\]\(\.\./slides/([^)#]*)\.qmd#([^)]*)\)", rf"]({SITE}/slides/\1.html#/\2)", md)  # reveal.js: #/id
+    return re.sub(r"\]\(\.\./([^)]*?)\.qmd([^)]*)\)", rf"]({SITE}/\1.html\2)", md)
+
+
+def render_pdf():
+    quarto = shutil.which("quarto") or sys.exit("Quarto nicht gefunden (https://quarto.org).")
+    browser = os.environ.get("CHROME") or next(
+        (p for p in [shutil.which(n) for n in ("chrome", "google-chrome", "chromium", "msedge")] + BROWSERS
+         if p and Path(p).exists()), None)
+    if not browser:
+        sys.exit("Chrome/Edge nicht gefunden. Pfad in Umgebungsvariable CHROME angeben.")
+    # ausserhalb des Projekts rendern, sonst landet die Ausgabe in docs/
+    with tempfile.TemporaryDirectory() as tmp:
+        md = Path(tmp) / "presenter-guide.md"
+        md.write_text(for_pdf(GUIDE.read_text(encoding="utf-8")), encoding="utf-8")
+        subprocess.run([quarto, "render", md.name, "--to", "html", "-M", "embed-resources:true", "--quiet"], cwd=tmp, check=True)
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--print-to-pdf={PDF}", md.with_suffix(".html").as_uri()],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print(f"PDF erzeugt: {PDF.relative_to(ROOT)}")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     notes, ids = extract_notes(), slide_ids()
@@ -90,10 +132,16 @@ def main():
     if new == old:
         print("Guide ist aktuell.")
     elif "--dry-run" in sys.argv:
-        print("Guide würde aktualisiert (--dry-run, nichts geschrieben).")
+        diff = difflib.unified_diff(old.splitlines(), new.splitlines(), "Guide jetzt", "Guide nach Sync", lineterm="", n=1)
+        print("\n".join(diff))
+        print("\n--dry-run: nichts geschrieben. '-' Zeilen gehen verloren, '+' Zeilen kommen aus den Folien.")
+        return
     else:
         GUIDE.write_text(new, encoding="utf-8")  # OS-Zeilenenden, passt zu core.autocrlf
         print(f"Guide aktualisiert: {len(notes)} Folien mit Notes.")
+
+    if "--pdf" in sys.argv:
+        render_pdf()
 
 
 if __name__ == "__main__":
