@@ -294,7 +294,18 @@ Für die Lehre heisst das: KI-Antworten sind kein neutrales Gegenüber. Wer die 
    - schweizer Server
    - kein Modelltraining
    - dürfen es nutzen, aber nicht mit vertraulichen Daten
-- **Wichtig:** Sign-in + Work account (nicht einfach Web-Interface nutzen!)
+- Zeigen:
+   - Sign-in + Work account (nicht einfach Web-Interface nutzen!)
+   - Modellauswahl (Auto, schnelle Antwort, tiefere Analyse (= "Chain-of-Thought"), GPT (spezifische Modelle)
+   - hochladen von Dateien
+   - Chat Historie
+      - Hinweis: Kontexte thematisch trennen!
+      - "Bearbeiten" von Prompts
+         - Schneidet den Teil der Konversation weg, der nach dem "bearbeiteten" Prompt folgt.
+         - führt Konversation dennoch unter abgeschnittenem Teil weiter (unintuitive UI)
+   - "privater Chat"
+   - "Work IQ" und andere Funktionen ggf. nur für Copilot-365 Pilotnutzende
+
 
 #### [Demonstration (5 min)](../exercises/copilot-einstieg/index.qmd#demonstration)
 
