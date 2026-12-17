@@ -61,7 +61,7 @@ python scripts/sync-presenter-notes.py --pdf
 ```
 
 Das aktualisiert den Guide (wie oben) und erzeugt danach `notes/presenter-guide.pdf`.
-Im PDF führen die Links auf die veröffentlichte Website, und die Hintergrund-Abschnitte sind aufgeklappt.
+Im PDF sind Überschriften reiner Text (die Links in den Überschriften des Guides entfallen), die übrigen Links führen auf die veröffentlichte Website, und die Hintergrund-Abschnitte sind aufgeklappt.
 
 
 Gehören zum Ablauf und sind im Repo: `scripts/sync-presenter-notes.py`, `notes/presenter-guide.md`, `notes/presenter-guide.pdf`, diese Anleitung (`notes/README.md`).

@@ -95,7 +95,9 @@ def sync(guide, notes, ids):
 
 
 def for_pdf(md):
-    """Links auf die veröffentlichte Website statt auf .qmd-Dateien; Hintergrund-Abschnitte aufgeklappt."""
+    """Überschriften ohne Links, übrige Links auf die veröffentlichte Website; Hintergrund-Abschnitte aufgeklappt."""
+    md = re.sub(r"^#{1,6} .*$", lambda m: re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", m.group(0)), md, flags=re.M)
+    md += "\n\n<style>h1, h2, h3, h4, h5, h6 { color: #000; border-bottom: none; }</style>\n"
     md = md.replace("<details>", "<details open>")
     md = re.sub(r"\]\(\.\./slides/([^)#]*)\.qmd#([^)]*)\)", rf"]({SITE}/slides/\1.html#/\2)", md)  # reveal.js: #/id
     return re.sub(r"\]\(\.\./([^)]*?)\.qmd([^)]*)\)", rf"]({SITE}/\1.html\2)", md)
